@@ -3,199 +3,235 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>tida-core: Erlang/OTP products and backend consulting</title>
-    <meta
-      name="description"
-      content="tida-core runs BeamFlow and MeterActor, two small products for AI apps, and takes on Erlang/OTP and backend consulting work."
-    />
+    <title>tida-core: AI features that survive real users</title>
+    <meta name="description" content="Your AI demo works, then people use it: answers get cut off, jobs time out, costs run away. tida-core builds the part that keeps it working." />
     <link rel="canonical" href="https://tida.dev/" />
-    <meta name="theme-color" content="#e8edf2" />
+    <meta property="og:title" content="tida-core: AI features that survive real users" />
+    <meta property="og:description" content="Answers get cut off, jobs time out, costs run away. We build the part that keeps your AI working." />
+    <meta property="og:url" content="https://tida.dev/" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M160.8 37.8A96 96 0 1 0 215 87.4' fill='none' stroke='%23E5484D' stroke-width='30' stroke-linecap='round'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" />
-    <link rel="stylesheet" href="tida.css" />
-    <link rel="stylesheet" href="hub.css" />
-    <script>document.documentElement.classList.add("js");</script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" />
+    <script>
+      /* before the first paint, so a dark page never flashes white */
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
+    <link rel="stylesheet" href="tida.css?v=2" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
 
-    <header class="nav" id="nav">
-      <div class="wrap nav__inner">
-        <a class="wordmark" href="#top" aria-label="tida-core home">
+    <header class="bar">
+      <a class="mark" href="/" aria-label="tida-core home">
+        <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M160.8 37.8A96 96 0 1 0 215 87.4" /></svg>
+        tida-core
+      </a>
+      <nav aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#hire">Services</a>
+        <button class="theme" id="theme" type="button" aria-label="Dark theme" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="6" y="6" width="12" height="12" fill="none" stroke="#1a6b7a" stroke-width="2" transform="rotate(45 12 12)" />
-            <rect x="10" y="10" width="4" height="4" fill="#d94e1f" transform="rotate(45 12 12)" />
+            <path class="moon" d="M20 14.6A8.5 8.5 0 0 1 9.4 4a8.5 8.5 0 1 0 10.6 10.6z" />
+            <g class="sun"><circle cx="12" cy="12" r="4.5" /><path d="M11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM3.5 4.9l1.4-1.4 2.8 2.8-1.4 1.4zM16.3 17.7l1.4-1.4 2.8 2.8-1.4 1.4zM3.5 19.1l2.8-2.8 1.4 1.4-2.8 2.8zM16.3 6.3l2.8-2.8 1.4 1.4-2.8 2.8z" /></g>
           </svg>
-          tida-core
-        </a>
-        <nav aria-label="Sections">
-          <ul class="nav__links">
-            <li><a href="#products">Products</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="https://datnguyen.tida.dev/">Founder</a></li>
-          </ul>
-        </nav>
-        <a class="btn btn--ghost btn--sm" href="#contact">Contact</a>
-      </div>
+        </button>
+        <a class="bar__cta" href="mailto:support@tida.dev">Email us</a>
+      </nav>
     </header>
 
     <main id="main">
-      <!-- ── Hero ── -->
-      <section class="hero" id="top" aria-labelledby="hero-title">
-        <div class="backdrop" aria-hidden="true"></div>
-
-        <div class="wrap hero__inner">
-          <div class="hero__copy">
-            <p class="chip enter">Erlang/OTP · products and consulting</p>
-            <h1 id="hero-title" class="headline enter">
-              Backends that <em>keep running</em>.
-            </h1>
-            <p class="lede enter">
-              tida-core runs small products for people building apps with AI,
-              and helps teams design and fix Erlang/OTP and backend systems.
-            </p>
-            <div class="cta-group enter">
-              <a class="btn btn--primary" href="#products">Browse products <span class="arr" aria-hidden="true">→</span></a>
-              <a class="btn btn--ghost" href="#services">Hire us</a>
-            </div>
+      <section class="hero">
+        <div class="hero__copy">
+          <h1>
+            <span class="line"><span>AI that</span></span>
+            <span class="line"><span>survives</span></span>
+            <span class="line"><span>real&nbsp;users.</span></span>
+          </h1>
+          <p>The demo was the easy part. We build what comes after it: jobs that finish, answers that arrive, and costs that stay under control.</p>
+          <div class="actions">
+            <a class="btn btn--solid" href="#hire">Get help with yours</a>
+            <a class="btn" href="#work">See our work</a>
           </div>
+        </div>
 
-          <div class="hero__visual enter" aria-hidden="true">
-            <!-- One runtime, many processes: a supervision tree -->
-            <svg viewBox="0 0 400 400" role="presentation">
-              <defs>
-                <radialGradient id="hg-core" cx="50%" cy="45%" r="55%">
-                  <stop offset="0%" stop-color="#1a6b7a" stop-opacity="0.22" />
-                  <stop offset="70%" stop-color="#d94e1f" stop-opacity="0.06" />
-                  <stop offset="100%" stop-color="#d94e1f" stop-opacity="0" />
-                </radialGradient>
-              </defs>
-              <g class="tree">
-                <circle cx="200" cy="200" r="182" fill="url(#hg-core)" />
-                <g class="tree__orbit">
-                  <circle cx="200" cy="200" r="168" fill="none" stroke="#0f1419" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="2 9" />
-                </g>
-                <circle class="tree__ring" cx="200" cy="200" r="140" fill="none" stroke="#d94e1f" stroke-width="1.5" stroke-dasharray="8 12" stroke-opacity="0.7" />
+        <div class="ring">
+          <canvas id="ring" aria-hidden="true"></canvas>
+          <canvas id="fall" aria-hidden="true"></canvas>
+          <div class="ring__core">
+            <button id="kill" type="button" aria-describedby="status">Kill it</button>
+            <p id="status" role="status">This ring is a real job, running in your browser.</p>
+          </div>
+        </div>
+      </section>
 
-                <!-- rails (static) -->
-                <g fill="none" stroke="#1a6b7a" stroke-opacity="0.45" stroke-width="1.5">
-                  <path d="M200 78 V140" />
-                  <path d="M200 160 L160 262" />
-                  <path d="M200 160 L240 262" />
-                </g>
-                <!-- messages travelling on rails -->
-                <g fill="none" stroke-width="3" stroke-linecap="round">
-                  <path class="tree__msg" d="M200 160 L160 262" stroke="#1a6b7a" />
-                  <path class="tree__msg" d="M200 160 L240 262" stroke="#1a6b7a" />
-                </g>
-
-                <!-- root + supervisor -->
-                <circle cx="200" cy="66" r="12" fill="#f4f7fa" stroke="#0f1419" stroke-width="1.5" />
-                <circle cx="200" cy="66" r="4" fill="#d94e1f" />
-                <rect x="186" y="136" width="28" height="28" fill="#f4f7fa" stroke="#1a6b7a" stroke-width="2" transform="rotate(45 200 150)" />
-
-                <!-- product processes -->
-                <g>
-                  <rect class="tree__node" x="148" y="258" width="24" height="24" fill="#f4f7fa" stroke="#1a6b7a" stroke-width="1.5" />
-                  <rect class="tree__node" x="228" y="258" width="24" height="24" fill="#f4f7fa" stroke="#1a6b7a" stroke-width="1.5" />
-                </g>
-
-                <g font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" fill="#4a5560">
-                  <text x="218" y="70">tida</text>
-                  <text x="222" y="154">supervisor</text>
-                  <text x="128" y="298">BeamFlow</text>
-                  <text x="214" y="298">MeterActor</text>
-                </g>
-              </g>
+      <section class="breaks" aria-labelledby="breaks-title">
+        <div class="top">
+          <h2 id="breaks-title">The demo worked. Then people used&nbsp;it.</h2>
+          <p>Four things that break first. Red is where it snaps. The bold line is what we put in its place.</p>
+        </div>
+        <div class="breaks__grid">
+          <article>
+            <svg viewBox="17 0 343 150" aria-hidden="true">
+              <path class="was" d="M20 30H330M20 62H290M20 94H140" />
+              <path class="snap" d="M156 80V108" />
+              <path class="fix" pathLength="1" d="M172 94H322M20 126H236" />
             </svg>
-          </div>
+            <h3>The answer stops halfway.</h3>
+            <p>The function hits its time limit, or the phone moves from wifi to 4G. Your user sees half a sentence, and you still pay for all of it.</p>
+            <p class="cure">The job keeps running, and the answer picks up where it stopped.</p>
+          </article>
+          <article>
+            <svg viewBox="17 0 343 150" aria-hidden="true">
+              <path class="ghost" d="M206 76C250 60 286 40 312 8" />
+              <path class="was" d="M20 132C90 130 156 108 206 76" />
+              <path class="fix" pathLength="1" d="M206 76H340" />
+              <circle class="dot" cx="206" cy="76" r="7" />
+            </svg>
+            <h3>The bill grows faster than the&nbsp;sales.</h3>
+            <p>One person leaves a script running overnight. You find out when the invoice from the model provider arrives.</p>
+            <p class="cure">Credits are set aside before the work starts. No credit, no&nbsp;call.</p>
+          </article>
+          <article>
+            <svg viewBox="17 0 343 150" aria-hidden="true">
+              <g class="crowd"><circle cx="26" cy="32" r="9" /><circle cx="52" cy="32" r="9" /><circle cx="78" cy="32" r="9" /><circle cx="104" cy="32" r="9" /><circle cx="130" cy="32" r="9" /><circle cx="156" cy="32" r="9" /></g>
+              <g class="calm"><circle cx="156" cy="75" r="9" /><circle cx="130" cy="75" r="9" /><circle cx="156" cy="118" r="9" /></g>
+              <path class="fix" pathLength="1" d="M178 32C206 32 206 75 232 75M178 118C206 118 206 75 232 75M178 75H232" />
+              <g class="turns"><circle class="hot" cx="252" cy="75" r="9" /><circle cx="280" cy="75" r="9" /><circle cx="308" cy="75" r="9" /><circle class="hot" cx="336" cy="75" r="9" /></g>
+            </svg>
+            <h3>One heavy user slows down everyone.</h3>
+            <p>A single customer uses up your rate limit at OpenAI, and all the others wait behind them.</p>
+            <p class="cure">Everyone gets a turn, whatever one person sends.</p>
+          </article>
+          <article>
+            <svg viewBox="17 0 343 150" aria-hidden="true">
+              <path class="was" d="M20 104H86M118 104H176" />
+              <path class="snap" d="M196 92L220 116M220 92L196 116" />
+              <path class="fix" pathLength="1" d="M208 76C208 20 268 20 268 88M240 104H340" />
+              <g class="calm"><circle cx="102" cy="104" r="9" /></g>
+            </svg>
+            <h3>The model has a bad&nbsp;day.</h3>
+            <p>Step four of five fails. Your code starts again from step one, and pays for the first three twice.</p>
+            <p class="cure">Only the failed step runs again. Finished work is saved.</p>
+          </article>
         </div>
       </section>
 
-            <section class="section" id="products" aria-labelledby="products-title">
-        <div class="wrap">
-          <div class="section__head reveal">
-            <div>
-              <p class="eyebrow">Products</p>
-              <h2 id="products-title" class="section__title">Two small tools, one job each.</h2>
-              <p class="section__lead">Both are running now and free to start.</p>
-            </div>
-          </div>
-          <div class="grid grid--2">
-            <a class="card reveal" style="--i:0" href="https://beamflow.tida.dev/">
-              <div class="card__top">
-                <span class="card__rank">Long AI jobs</span>
-                <span class="badge badge--complete"><span class="badge__dot"></span>Live · free to start</span>
-              </div>
-              <h3 class="card__name">BeamFlow</h3>
-              <p class="card__pitch">Your AI job takes 3 minutes; your serverless function dies at 60 seconds. BeamFlow keeps the job alive and lets the browser reconnect.</p>
-              <ul class="card__feats">
-                <li>Resumable SSE streams</li>
-                <li>Retries + fair queue per end user</li>
-                <li>Built for Vercel, Netlify, Cloudflare apps</li>
-              </ul>
-              <div class="card__foot">
-                <span class="card__go">Open BeamFlow <span class="arr" aria-hidden="true">→</span></span>
-              </div>
-            </a>
-            <a class="card reveal" style="--i:1" href="https://meteractor.tida.dev/">
-              <div class="card__top">
-                <span class="card__rank">Credit ledger</span>
-                <span class="badge badge--complete"><span class="badge__dot"></span>Live · free to start</span>
-              </div>
-              <h3 class="card__name">MeterActor</h3>
-              <p class="card__pitch">Sell AI credits without Stripe. Hold, settle and top up atomically, so parallel tabs cannot spend the same credit twice.</p>
-              <ul class="card__feats">
-                <li>Hold → settle → top up</li>
-                <li>PayPal, Polar, RevenueCat, crypto webhooks</li>
-                <li>One ledger per end user</li>
-              </ul>
-              <div class="card__foot">
-                <span class="card__go">Open MeterActor <span class="arr" aria-hidden="true">→</span></span>
-              </div>
-            </a>
-          </div>
+      <section class="work" id="work" aria-labelledby="work-title">
+        <div class="top">
+          <h2 id="work-title">Real systems, live&nbsp;now.</h2>
+          <p class="work__lead">Three tools you can use today, one app of our own, and one made to order for a company.</p>
         </div>
+
+        <div class="panels">
+          <a class="panel panel--beamflow panel--flip" href="https://beamflow.tida.dev/">
+            <span class="panel__bg" aria-hidden="true"><canvas data-scene="beamflow"></canvas></span>
+            <span class="panel__text">
+              <h3>Long AI jobs that&nbsp;finish.</h3>
+              <p><strong>BeamFlow</strong> runs the reports, research and videos that take minutes, and streams them to your users.</p>
+              <span class="go">Open BeamFlow</span>
+            </span>
+          </a>
+          <a class="panel panel--meteractor" href="https://meteractor.tida.dev/">
+            <span class="panel__bg" aria-hidden="true"><img src="shots/meter-wall.webp" width="2000" height="1000" alt="" loading="lazy" /></span>
+            <span class="panel__text">
+              <h3>AI you can charge&nbsp;for.</h3>
+              <p><strong>MeterActor</strong> sells credits inside your app and charges what each request really cost. No Stripe needed.</p>
+              <span class="go">Open MeterActor</span>
+            </span>
+          </a>
+          <a class="panel panel--erlzen panel--flip" href="https://github.com/dat1368/erl-zen">
+            <span class="panel__bg" aria-hidden="true"><canvas data-scene="erlzen"></canvas></span>
+            <span class="panel__text">
+              <h3>An AI coder that follows the&nbsp;rules.</h3>
+              <p><strong>erl-zen</strong> is how we work with AI ourselves: 137 written rules, and hooks that lint each edit. Open source.</p>
+              <span class="go">See it on GitHub</span>
+            </span>
+          </a>
+          <a class="panel panel--trohay" href="https://trohay.com/?lang=en">
+            <span class="panel__bg" aria-hidden="true"><canvas data-scene="trohay"></canvas></span>
+            <span class="panel__text">
+              <h3>Rent day, almost hands&#8209;free.</h3>
+              <p><strong>Trọ Hay</strong> is our own app for landlords in Vietnam. Tenants send their meter readings, the app makes a bill with a QR code and reminds anyone who is late.</p>
+              <span class="go">Visit Trọ Hay</span>
+            </span>
+          </a>
+          <a class="panel panel--poly panel--flip" href="https://polybasevn.com/?lang=en">
+            <span class="panel__bg" aria-hidden="true"><img src="shots/warehouse.webp" width="1536" height="1024" alt="" loading="lazy" /></span>
+            <span class="panel__text">
+              <h3>Made to order for one&nbsp;company.</h3>
+              <p><strong>POLY BASE</strong> sells PET film and lids. We built its website, and the private app that runs the warehouse, with AI that reads the stock data and helps managers decide.</p>
+              <span class="go">Visit POLY BASE</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="ask">
+            <h3>What would yours&nbsp;do?</h3>
+            <p>Tell us what your company still tracks by hand, or the app idea you keep in a notebook. We’ll tell you what we would build, and where AI would earn its place.</p>
+            <a class="pill" href="mailto:support@tida.dev?subject=A%20system%20for%20us">Order yours</a>
+          </div>
       </section>
 
-      <section class="section section--band" id="services" aria-labelledby="services-title">
-        <div class="wrap">
-          <div class="section__head reveal">
-            <div>
-              <p class="eyebrow">Services</p>
-              <h2 id="services-title" class="section__title">Consulting and backend contract work.</h2>
-              <p class="section__lead">Led by an engineer with 10+ years on telecom, network automation, messaging and IoT backends.</p>
-            </div>
+      <section class="hire" id="hire" aria-labelledby="hire-title">
+        <h2 id="hire-title">When to call&nbsp;us</h2>
+        <dl>
+          <div>
+            <dt>The demo works. Production doesn’t.</dt>
+            <dd>We find where it breaks under real use, whether that is timeouts, lost answers, queues or cost, and fix it in your code.</dd>
           </div>
-          <ol class="principles">
-            <li class="reveal" style="--i:0"><strong>Erlang/OTP consulting</strong><span>Design and code review, supervision trees, performance and production incidents.</span></li>
-            <li class="reveal" style="--i:1"><strong>Backend for hire</strong><span>Build or take over an API, a job system or an integration.</span></li>
-            <li class="reveal" style="--i:2"><strong>Founder</strong><span><a href="https://datnguyen.tida.dev/">Dat Nguyen: experience, projects and CV</a></span></li>
+          <div>
+            <dt>Your product needs AI, not a chatbot in the corner.</dt>
+            <dd>We connect a model to your data, your API and your billing, with a limit on what each user can spend.</dd>
+          </div>
+          <div>
+            <dt>Someone does the same task by hand, all day.</dt>
+            <dd>We build the AI job that does it, and sends the unclear cases back to a person.</dd>
+          </div>
+        </dl>
+        <a class="hire__mail" href="mailto:support@tida.dev">Tell us which one</a>
+      </section>
+
+      <section class="how" id="how" aria-labelledby="how-title">
+        <h2 id="how-title">How we&nbsp;work</h2>
+        <ol>
+            <li>
+            <svg viewBox="0 0 340 24" aria-hidden="true"><path class="was" d="M3 12H148" /><path class="snap" d="M168 1V23" /><path class="ghost" d="M190 12H337" /></svg>
+              <h3>You show us where it&nbsp;breaks.</h3>
+              <p>A link, an error, or a bill that looks wrong is enough to start.</p>
+            </li>
+            <li>
+            <svg viewBox="0 0 340 24" aria-hidden="true"><path class="was" d="M3 12H62M106 12H148M192 12H252M296 12H337" /><path class="snap" d="M84 1V23M170 1V23M274 1V23" /></svg>
+              <h3>We break it on&nbsp;purpose.</h3>
+              <p>We cut the network, stop the job halfway and send too many requests, until we see what your users see.</p>
+            </li>
+            <li>
+            <svg viewBox="0 0 340 24" aria-hidden="true"><path class="was" d="M3 12H337" /><path class="fix" pathLength="1" d="M3 12H337" /></svg>
+              <h3>We fix it and kill it&nbsp;again.</h3>
+              <p>The work is done when the same failure no longer reaches your users.</p>
+            </li>
           </ol>
-        </div>
-      </section>
-
-      <section class="cta-band" id="contact" aria-labelledby="contact-title">
-        <div class="backdrop" aria-hidden="true"></div>
-        <div class="cta-band__inner reveal">
-          <h2 id="contact-title">Have a backend that needs to stay up?</h2>
-          <p>Tell us what you are building and what is failing.</p>
-          <div class="cta-group">
-            <a class="btn btn--primary" href="mailto:support@tida.dev">support@tida.dev</a>
-            <a class="btn btn--ghost" href="#products">Back to products</a>
-          </div>
-        </div>
       </section>
     </main>
 
-    <footer class="foot">
-      <div class="wrap">
+    <footer class="end">
+        <h2>Where does your AI get&nbsp;stuck?</h2>
+        <a class="end__mail" href="mailto:support@tida.dev">support@tida.dev</a>
+      <div class="end__foot">
         <span>© 2026 tida-core</span>
-        <a href="https://datnguyen.tida.dev/">Founder's CV</a>
+        <span id="epitaph">The ring at the top is still running.</span>
+        <a class="totop" href="#top">Back to top ↑</a>
       </div>
     </footer>
 
-    <script src="tida.js" defer></script>
+    <script src="tida.js?v=2" defer></script>
+    <script src="scenes.js?v=2" defer></script>
   </body>
 </html>
