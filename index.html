@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>tida-core: Erlang/OTP products and backend consulting</title>
+    <meta
+      name="description"
+      content="tida-core runs BeamFlow and MeterActor, two small products for AI apps, and takes on Erlang/OTP and backend consulting work."
+    />
+    <link rel="canonical" href="https://tida.dev/" />
+    <meta name="theme-color" content="#e8edf2" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="tida.css" />
+    <link rel="stylesheet" href="hub.css" />
+    <script>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="nav" id="nav">
+      <div class="wrap nav__inner">
+        <a class="wordmark" href="#top" aria-label="tida-core home">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="6" y="6" width="12" height="12" fill="none" stroke="#1a6b7a" stroke-width="2" transform="rotate(45 12 12)" />
+            <rect x="10" y="10" width="4" height="4" fill="#d94e1f" transform="rotate(45 12 12)" />
+          </svg>
+          tida-core
+        </a>
+        <nav aria-label="Sections">
+          <ul class="nav__links">
+            <li><a href="#products">Products</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="https://datnguyen.tida.dev/">Founder</a></li>
+          </ul>
+        </nav>
+        <a class="btn btn--ghost btn--sm" href="#contact">Contact</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ── Hero ── -->
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="backdrop" aria-hidden="true"></div>
+
+        <div class="wrap hero__inner">
+          <div class="hero__copy">
+            <p class="chip enter">Erlang/OTP · products and consulting</p>
+            <h1 id="hero-title" class="headline enter">
+              Backends that <em>keep running</em>.
+            </h1>
+            <p class="lede enter">
+              tida-core runs small products for people building apps with AI,
+              and helps teams design and fix Erlang/OTP and backend systems.
+            </p>
+            <div class="cta-group enter">
+              <a class="btn btn--primary" href="#products">Browse products <span class="arr" aria-hidden="true">→</span></a>
+              <a class="btn btn--ghost" href="#services">Hire us</a>
+            </div>
+          </div>
+
+          <div class="hero__visual enter" aria-hidden="true">
+            <!-- One runtime, many processes: a supervision tree -->
+            <svg viewBox="0 0 400 400" role="presentation">
+              <defs>
+                <radialGradient id="hg-core" cx="50%" cy="45%" r="55%">
+                  <stop offset="0%" stop-color="#1a6b7a" stop-opacity="0.22" />
+                  <stop offset="70%" stop-color="#d94e1f" stop-opacity="0.06" />
+                  <stop offset="100%" stop-color="#d94e1f" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <g class="tree">
+                <circle cx="200" cy="200" r="182" fill="url(#hg-core)" />
+                <g class="tree__orbit">
+                  <circle cx="200" cy="200" r="168" fill="none" stroke="#0f1419" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="2 9" />
+                </g>
+                <circle class="tree__ring" cx="200" cy="200" r="140" fill="none" stroke="#d94e1f" stroke-width="1.5" stroke-dasharray="8 12" stroke-opacity="0.7" />
+
+                <!-- rails (static) -->
+                <g fill="none" stroke="#1a6b7a" stroke-opacity="0.45" stroke-width="1.5">
+                  <path d="M200 78 V140" />
+                  <path d="M200 160 L160 262" />
+                  <path d="M200 160 L240 262" />
+                </g>
+                <!-- messages travelling on rails -->
+                <g fill="none" stroke-width="3" stroke-linecap="round">
+                  <path class="tree__msg" d="M200 160 L160 262" stroke="#1a6b7a" />
+                  <path class="tree__msg" d="M200 160 L240 262" stroke="#1a6b7a" />
+                </g>
+
+                <!-- root + supervisor -->
+                <circle cx="200" cy="66" r="12" fill="#f4f7fa" stroke="#0f1419" stroke-width="1.5" />
+                <circle cx="200" cy="66" r="4" fill="#d94e1f" />
+                <rect x="186" y="136" width="28" height="28" fill="#f4f7fa" stroke="#1a6b7a" stroke-width="2" transform="rotate(45 200 150)" />
+
+                <!-- product processes -->
+                <g>
+                  <rect class="tree__node" x="148" y="258" width="24" height="24" fill="#f4f7fa" stroke="#1a6b7a" stroke-width="1.5" />
+                  <rect class="tree__node" x="228" y="258" width="24" height="24" fill="#f4f7fa" stroke="#1a6b7a" stroke-width="1.5" />
+                </g>
+
+                <g font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" fill="#4a5560">
+                  <text x="218" y="70">tida</text>
+                  <text x="222" y="154">supervisor</text>
+                  <text x="128" y="298">BeamFlow</text>
+                  <text x="214" y="298">MeterActor</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+            <section class="section" id="products" aria-labelledby="products-title">
+        <div class="wrap">
+          <div class="section__head reveal">
+            <div>
+              <p class="eyebrow">Products</p>
+              <h2 id="products-title" class="section__title">Two small tools, one job each.</h2>
+              <p class="section__lead">Both are running now and free to start.</p>
+            </div>
+          </div>
+          <div class="grid grid--2">
+            <a class="card reveal" style="--i:0" href="https://beamflow.tida.dev/">
+              <div class="card__top">
+                <span class="card__rank">Long AI jobs</span>
+                <span class="badge badge--complete"><span class="badge__dot"></span>Live · free to start</span>
+              </div>
+              <h3 class="card__name">BeamFlow</h3>
+              <p class="card__pitch">Your AI job takes 3 minutes; your serverless function dies at 60 seconds. BeamFlow keeps the job alive and lets the browser reconnect.</p>
+              <ul class="card__feats">
+                <li>Resumable SSE streams</li>
+                <li>Retries + fair queue per end user</li>
+                <li>Built for Vercel, Netlify, Cloudflare apps</li>
+              </ul>
+              <div class="card__foot">
+                <span class="card__go">Open BeamFlow <span class="arr" aria-hidden="true">→</span></span>
+              </div>
+            </a>
+            <a class="card reveal" style="--i:1" href="https://meteractor.tida.dev/">
+              <div class="card__top">
+                <span class="card__rank">Credit ledger</span>
+                <span class="badge badge--complete"><span class="badge__dot"></span>Live · free to start</span>
+              </div>
+              <h3 class="card__name">MeterActor</h3>
+              <p class="card__pitch">Sell AI credits without Stripe. Hold, settle and top up atomically, so parallel tabs cannot spend the same credit twice.</p>
+              <ul class="card__feats">
+                <li>Hold → settle → top up</li>
+                <li>PayPal, Polar, RevenueCat, crypto webhooks</li>
+                <li>One ledger per end user</li>
+              </ul>
+              <div class="card__foot">
+                <span class="card__go">Open MeterActor <span class="arr" aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--band" id="services" aria-labelledby="services-title">
+        <div class="wrap">
+          <div class="section__head reveal">
+            <div>
+              <p class="eyebrow">Services</p>
+              <h2 id="services-title" class="section__title">Consulting and backend contract work.</h2>
+              <p class="section__lead">Led by an engineer with 10+ years on telecom, network automation, messaging and IoT backends.</p>
+            </div>
+          </div>
+          <ol class="principles">
+            <li class="reveal" style="--i:0"><strong>Erlang/OTP consulting</strong><span>Design and code review, supervision trees, performance and production incidents.</span></li>
+            <li class="reveal" style="--i:1"><strong>Backend for hire</strong><span>Build or take over an API, a job system or an integration.</span></li>
+            <li class="reveal" style="--i:2"><strong>Founder</strong><span><a href="https://datnguyen.tida.dev/">Dat Nguyen: experience, projects and CV</a></span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="cta-band" id="contact" aria-labelledby="contact-title">
+        <div class="backdrop" aria-hidden="true"></div>
+        <div class="cta-band__inner reveal">
+          <h2 id="contact-title">Have a backend that needs to stay up?</h2>
+          <p>Tell us what you are building and what is failing.</p>
+          <div class="cta-group">
+            <a class="btn btn--primary" href="mailto:support@tida.dev">support@tida.dev</a>
+            <a class="btn btn--ghost" href="#products">Back to products</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <span>© 2026 tida-core</span>
+        <a href="https://datnguyen.tida.dev/">Founder's CV</a>
+      </div>
+    </footer>
+
+    <script src="tida.js" defer></script>
+  </body>
+</html>
