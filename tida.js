@@ -165,6 +165,9 @@
     };
   }
 
+  /* field.js listens: the background lives and dies with the ring */
+  function tell(what) { window.dispatchEvent(new CustomEvent("ring", { detail: what })); }
+
   function kill() {
     var now = performance.now();
     if (!worker) return;
@@ -172,6 +175,7 @@
     worker = null;
     shatter();
     impact();
+    tell("kill");
     kills++;
     epitaph.textContent = "You killed the ring " +
       (kills === 1 ? "once" : kills === 2 ? "twice" : kills + " times") + ". It is still up there.";
@@ -183,11 +187,13 @@
       progress = 0;
       recent = [];
       button.disabled = true;
+      tell("down");
       say("Too many crashes in 3 seconds. This is when someone calls us.");
       setTimeout(function () {
         button.disabled = false;
         startWorker(0);
         say("Running again.");
+        tell("up");
       }, COOL_MS);
       return;
     }
@@ -231,6 +237,7 @@
   var bar = document.querySelector(".bar"), lastY = window.scrollY;
   window.addEventListener("scroll", function () {
     var y = window.scrollY;
+    bar.classList.toggle("flat", y < 40);
     if (Math.abs(y - lastY) < 6) return;
     bar.classList.toggle("away", y > lastY && y > 160);
     lastY = y;

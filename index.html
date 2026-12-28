@@ -24,12 +24,12 @@
         document.documentElement.setAttribute("data-theme", t);
       })();
     </script>
-    <link rel="stylesheet" href="tida.css?v=2" />
+    <link rel="stylesheet" href="tida.css?v=3" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
 
-    <header class="bar">
+    <header class="bar flat">
       <a class="mark" href="/" aria-label="tida-core home">
         <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M160.8 37.8A96 96 0 1 0 215 87.4" /></svg>
         tida-core
@@ -48,6 +48,8 @@
     </header>
 
     <main id="main">
+      <div class="ground ground--lead">
+      <canvas class="field" data-ring aria-hidden="true"></canvas>
       <section class="hero">
         <div class="hero__copy">
           <h1>
@@ -124,6 +126,8 @@
         </div>
       </section>
 
+      </div>
+
       <section class="work" id="work" aria-labelledby="work-title">
         <div class="top">
           <h2 id="work-title">Real systems, live&nbsp;now.</h2>
@@ -180,6 +184,8 @@
           </div>
       </section>
 
+      <div class="ground">
+      <canvas class="field" aria-hidden="true"></canvas>
       <section class="hire" id="hire" aria-labelledby="hire-title">
         <h2 id="hire-title">When to call&nbsp;us</h2>
         <dl>
@@ -219,6 +225,7 @@
             </li>
           </ol>
       </section>
+      </div>
     </main>
 
     <footer class="end">
@@ -231,7 +238,8 @@
       </div>
     </footer>
 
-    <script src="tida.js?v=2" defer></script>
+    <script src="tida.js?v=3" defer></script>
+    <script src="field.js" defer></script>
     <script src="scenes.js?v=2" defer></script>
   </body>
 </html>

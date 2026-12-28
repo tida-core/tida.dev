@@ -73,13 +73,21 @@ h3 { font-weight: 700; letter-spacing: -0.02em; line-height: 1.12; text-wrap: ba
 .bar nav a { padding: 0.6rem 0; font-weight: 500; font-size: 1rem; text-decoration: none; }
 .bar nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
 
+/* ── The field of strokes behind the light sections (field.js) ── */
+.bar.flat { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.ground { position: relative; isolation: isolate; }
+.ground--lead { margin-top: -4.75rem; padding-top: 4.75rem; } /* up behind the bar */
+/* one screen tall and pinned: only what is visible is ever drawn */
+.field { position: sticky; top: 0; z-index: -1; display: block; width: 100%; height: 100vh; margin-bottom: -100vh; pointer-events: none; }
+.ground--lead .field { margin-top: -4.75rem; margin-bottom: calc(4.75rem - 100vh); }
+
 /* ── Hero ── */
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
   padding: 0 var(--gutter) clamp(3rem, 6vw, 6rem);
-  min-height: min(80svh, 40rem, 66vw);
+  min-height: min(86svh, 46rem, 66vw);
   overflow-x: clip;
 }
 .hero__copy { position: relative; z-index: 1; }
